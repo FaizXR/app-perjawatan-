@@ -1,0 +1,6 @@
+FOLDER PASANG_APP
+Folder ini ialah "pembalut" kecil yang membolehkan sistem DATABASE PERJAWATAN AKPS KSAB dipasang sebagai app di PC dan telefon.
+Folder ini TIDAK mengandungi sebarang data pegawai. Semua data kekal dalam Google Sheets anda.
+
+Satu-satunya fail yang anda ubah ialah config.js.
+Ikuti Panduan_PASANG_APP.docx langkah demi langkah.

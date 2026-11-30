@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Database Perjawatan AKPS KSAB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b5f3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AKPS KSAB">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #e6e5db; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2a1a; }
+  #rangka { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #e6e5db; }
+  .tutup { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #e6e5db; z-index: 5; }
+  .tutup img { width: 110px; height: 110px; margin-bottom: 18px; }
+  .tutup h1 { font-size: 19px; margin: 0 0 8px; }
+  .tutup p { margin: 0 0 14px; max-width: 460px; line-height: 1.5; font-size: 15px; }
+  .tutup button, .tutup a.btn { display: inline-block; background: #4b5f3a; color: #fff; border: 0; border-radius: 10px; padding: 11px 20px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .tutup a.kecil { margin-top: 12px; font-size: 13px; color: #4b5f3a; }
+  .pusing { width: 34px; height: 34px; border: 4px solid #c9cbb8; border-top-color: #4b5f3a; border-radius: 50%; animation: pusing 0.9s linear infinite; margin-top: 8px; }
+  @keyframes pusing { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<iframe id="rangka" title="Database Perjawatan AKPS KSAB" allow="clipboard-write; fullscreen" hidden></iframe>
+
+<div class="tutup" id="muat">
+  <img src="ikon/icon-192.png" alt="Logo AKPS">
+  <h1>DATABASE PERJAWATAN AKPS KSAB</h1>
+  <p>Sedang membuka sistem...</p>
+  <div class="pusing"></div>
+  <a class="kecil" id="pautanLama" href="#" target="_blank" rel="noopener" hidden>Mengambil masa lama? Buka terus dalam pelayar</a>
+</div>
+
+<div class="tutup" id="luar" hidden>
+  <img src="ikon/icon-192.png" alt="Logo AKPS">
+  <h1>Tiada sambungan internet</h1>
+  <p>Sistem memerlukan internet kerana data disimpan dalam talian. Sambungkan semula Wi-Fi atau data mudah alih, kemudian tekan butang di bawah.</p>
+  <button type="button" id="cubaLagi">Cuba lagi</button>
+</div>
+
+<div class="tutup" id="ralatConfig" hidden>
+  <img src="ikon/icon-192.png" alt="Logo AKPS">
+  <h1>Pautan sistem belum ditetapkan</h1>
+  <p id="mesejConfig"></p>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var rangka = document.getElementById('rangka'), muat = document.getElementById('muat'), luar = document.getElementById('luar'), ralat = document.getElementById('ralatConfig');
+  var url = String(window.APP_URL || '').trim();
+  var timerLama = null, sudahMuat = false;
+
+  function mesejUrl() {
+    if (!url || url.indexOf('GANTI_DENGAN') === 0) return 'Buka fail config.js dan gantikan teks GANTI_DENGAN_PAUTAN_WEB_APP_ANDA dengan pautan web app anda (yang berakhir dengan /exec).';
+    if (url.indexOf('https://script.google.com/') !== 0) return 'Pautan dalam config.js mesti bermula dengan https://script.google.com/ . Semak semula pautan yang anda tampal.';
+    if (/\/dev(\?.*)?$/.test(url)) return 'Pautan dalam config.js berakhir dengan /dev. Gunakan pautan Web app yang berakhir dengan /exec.';
+    if (url.indexOf('/exec') < 0) return 'Pautan dalam config.js mesti berakhir dengan /exec.';
+    return '';
+  }
+
+  function mula() {
+    var m = mesejUrl();
+    if (m) { muat.hidden = true; ralat.hidden = false; document.getElementById('mesejConfig').textContent = m; return; }
+    if (!navigator.onLine) { muat.hidden = true; luar.hidden = false; return; }
+    sudahMuat = false; luar.hidden = true; muat.hidden = false;
+    var lama = document.getElementById('pautanLama'); lama.href = url;
+    clearTimeout(timerLama); timerLama = setTimeout(function () { if (!sudahMuat) lama.hidden = false; }, 15000);
+    rangka.hidden = false;
+    rangka.src = url;
+  }
+
+  rangka.addEventListener('load', function () { sudahMuat = true; clearTimeout(timerLama); muat.hidden = true; });
+  window.addEventListener('offline', function () { luar.hidden = false; });
+  window.addEventListener('online', function () { luar.hidden = true; mula(); });
+  document.getElementById('cubaLagi').addEventListener('click', function () { if (navigator.onLine) { luar.hidden = true; mula(); } });
+
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(function () {}); });
+  mula();
+})();
+</script>
+</body>
+</html>

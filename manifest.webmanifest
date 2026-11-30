@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Database Perjawatan AKPS KSAB",
+  "short_name": "AKPS KSAB",
+  "description": "Pangkalan data perjawatan pegawai AKPS KSAB",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#e6e5db",
+  "theme_color": "#4b5f3a",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "ikon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
